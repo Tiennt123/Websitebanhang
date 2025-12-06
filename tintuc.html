@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Tin tức - Thế giới điện thoại</title>
+    <link rel="shortcut icon" href="img/icon.png" />
+
+    <!-- Load font awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+        crossorigin="anonymous">
+
+    <!-- our files -->
+    <!-- css -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/topnav.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/taikhoan.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/tintuc.css">
+
+    <!-- js -->
+    <script src="data/products.js"></script>
+	<script src="js/dungchung.js"></script>
+    <script>
+        window.onload = function () {
+            khoiTao();
+            // thêm tags (từ khóa) vào khung tìm kiếm
+            var tags = ["Samsung", "iPhone", "Huawei", "Oppo", "Xiaomi"];
+            for (var t of tags) addTags(t, "index.html?search=" + t);
+        }
+    </script>
+
+</head>
+
+<body>
+    <script> addTopNav();</script>
+
+    <section style="min-height: 85vh">
+        <script> addHeader(); </script>
+
+        <div class="body-tintuc">
+            <div class="tintuc-info">
+                <a href="https://www.thegioididong.com/tin-tuc/cach-tai-video-reels-tren-instagram-1437579" target="_blank">
+                    <img src="https://cdn.tgdd.vn/Files/2022/06/05/1437579/taivideoreels2_1280x720-300x200.jpg">
+                    <h2>Mẹo tải video Reels trên Instagram về điện thoại mới nhất 2025 để lưu lại thước phim nhanh chóng</h2>
+                </a>
+                <br/>
+                <h5>Doanh ngiệp &emsp;3 giờ</h5>
+            </div>
+            <div class="tintuc-info">
+                <a href="https://www.thegioididong.com/tin-tuc/google-mang-tinh-nang-gan-giong-circle-to-search-len-iphone-1575310" target="_blank">
+                    <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/News/Thumb/1575310/iPj1638760061043345465.jpg">
+                    <h2>Google mang tính năng gần giống “Circle to Search” lên iPhone</h2>
+                </a>
+                <br/>
+                <h5>Thanh niên &emsp; 6 giờ</h5>
+            </div>
+            <div class="tintuc-info">
+                <a href="https://www.thegioididong.com/tin-tuc/oppo-find-x8-ultra-se-duoc-nang-cap-kha-nang-chup-dem-dinh-noc-1575307" target="_blank">
+                    <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/News/Thumb/1575307/thumb%20Find%20X8U638760035725076964.jpg">
+                    <h2>OPPO Find X8 Ultra sẽ có khả năng chụp đêm đỉnh nóc với cụm camera Hasselblad mới</h2>
+                </a>
+                <br/>
+                <h5>VOV &emsp; 6 giờ</h5>
+            </div>
+            <div class="tintuc-info">
+                <a href="https://www.thegioididong.com/tin-tuc/op-lung-sieu-mong-danh-cho-iphone-bao-ve-dien-thoai-toan-dien-1575247" target="_blank">
+                    <img src="https://cdnv2.tgdd.vn/mwg-static/common/News/Thumb/1575247/Untitled-111111638759167433866384.jpg">
+                    <h2>Ốp lưng siêu mỏng dành cho iPhone, bảo vệ điện thoại toàn diện, đang giảm đến 20%, chỉ từ 140K</h2>
+                </a>
+                <br/>
+                <h5>VietQ &emsp; 13 giờ</h5>
+            </div>
+            <div class="tintuc-info" style="border-bottom: 0;">
+                <a href="https://www.thegioididong.com/tin-tuc/galaxy-s25-edge-bi-lo-video-tren-tay-voi-thiet-ke-moi-sieu-mong-1575277" target="_blank">
+                    <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/News/Thumb/1575277/Logo%2024h%20c%C3%B4ng%20ngh%E1%BB%87%20S25E638759031715349025.jpg" height="148px" width="224px;">
+                    <h2>Galaxy S25 Edge bị lộ video trên tay với thiết kế mới siêu mỏng</h2>
+                </a>
+                <br/>
+                <h5>Zing &emsp; 9 giờ</h5>
+            </div> 
+
+        </div>
+
+    </section>
+
+    <script> addContainTaiKhoan(); </script>
+
+    <div class="footer">
+        <script>addFooter();</script>
+        
+    </div>
+
+    <i class="fa fa-arrow-up" id="goto-top-page" onclick="gotoTop()"></i>
+
+</body>
+
+</html>

@@ -1,0 +1,160 @@
+📊 TÓNG QUÁT: CHUYỂN SANG MYSQL
+
+═══════════════════════════════════════════════════════════════════
+
+✅ CÁC FILE ĐÃ TẠO/CẬP NHẬT:
+
+1. database.py
+   - Lớp DatabaseManager quản lý kết nối & thao tác MySQL
+   - Hàm thêm/xóa/sửa: users, products, orders, reviews
+   
+2. botchat_mysql.py  
+   - Flask server với tất cả API endpoints
+   - Kết hợp chatbot AI + MySQL
+   - API routes: /api/products, /api/users, /api/orders, v.v.
+
+3. setup_database.sql
+   - Script SQL tạo database & bảng
+   - 6 bảng: users, products, orders, order_items, reviews
+   - Admin account mặc định
+
+4. migrate_data.py
+   - Script chuyển dữ liệu từ JSON → MySQL
+   - Tự động chuyển sản phẩm, users, orders
+
+5. requirements.txt
+   - Cập nhật thêm mysql-connector-python
+
+6. HƯỚNG_DẪN_MYSQL.md
+   - Hướng dẫn chi tiết từng bước
+
+═══════════════════════════════════════════════════════════════════
+
+🚀 BƯỚC THỰC HIỆN:
+
+**Bước 1: Cài đặt XAMPP**
+- Tải từ: https://www.apachefriends.org/
+- Cài MySQL + Apache
+
+**Bước 2: Khởi động XAMPP**
+- Mở XAMPP Control Panel
+- Start MySQL (chờ hiển thị Green)
+
+**Bước 3: Tạo database**
+- Mở http://localhost/phpmyadmin/
+- New → nhập: abcstore
+- Collation: utf8mb4_unicode_ci
+- Create ✓
+
+**Bước 4: Chạy SQL script**
+- Mở phpMyAdmin → database abcstore → SQL tab
+- Dán nội dung setup_database.sql
+- Go ✓
+
+**Bước 5: Cài Python packages**
+```
+pip install -r requirements.txt
+```
+
+**Bước 6: Khởi động Flask server**
+```
+python botchat_mysql.py
+```
+Chờ thấy: "✓ Kết nối MySQL thành công"
+          "🚀 Server running on http://127.0.0.1:5000"
+
+**Bước 7: Mở website**
+- Double-click index.html
+- Đăng ký/Đăng nhập
+- Dữ liệu sẽ lưu vào MySQL tự động!
+
+**Bước 8 (Tùy chọn): Migrate dữ liệu cũ**
+```
+python migrate_data.py
+```
+Sẽ chuyển sản phẩm từ products.js + đơn hàng từ orders.json
+
+═══════════════════════════════════════════════════════════════════
+
+📌 API ENDPOINTS CHÍNH:
+
+Chatbot:
+  POST   /api/chatbot
+  
+Users:
+  POST   /api/users/register     (Đăng ký)
+  POST   /api/users/login        (Đăng nhập)
+  GET    /api/users/<user_id>    (Lấy thông tin)
+  PUT    /api/users/<user_id>    (Cập nhật)
+
+Products:
+  GET    /api/products           (Lấy tất cả)
+  GET    /api/products/<id>      (Chi tiết 1 sản phẩm)
+  GET    /api/products/company/<company>  (Theo hãng)
+  POST   /api/products           (Thêm - Admin)
+  PUT    /api/products/<id>      (Sửa - Admin)
+  DELETE /api/products/<id>      (Xóa - Admin)
+
+Orders:
+  POST   /api/orders             (Tạo đơn)
+  GET    /api/orders/<user_id>   (Lấy đơn của user)
+  GET    /api/orders/all         (Tất cả - Admin)
+  PUT    /api/orders/<id>/status (Cập nhật trạng thái)
+  DELETE /api/orders/<id>        (Xóa)
+
+Reviews:
+  POST   /api/reviews            (Thêm đánh giá)
+  GET    /api/reviews/product/<product_id>
+
+═══════════════════════════════════════════════════════════════════
+
+🔐 ACCOUNT ADMIN:
+Username: admin
+Password: 3120221057
+
+═══════════════════════════════════════════════════════════════════
+
+⚠️ CÁCH SỬ CẤUHÌNH MYSQL:
+
+File: botchat_mysql.py (dòng ~24)
+
+db = DatabaseManager(
+    host="localhost",
+    user="root",              ← Thay username
+    password="",              ← Thay password (nếu có)
+    database="abcstore"
+)
+
+═══════════════════════════════════════════════════════════════════
+
+✨ KIỂM TRA DỮ LIỆU:
+
+1. Dùng phpMyAdmin:
+   http://localhost/phpmyadmin/ 
+   → Chọn database abcstore
+   → Click vào bảng để xem dữ liệu
+
+2. Dùng Terminal:
+   curl http://localhost:5000/api/products
+   curl http://localhost:5000/api/health
+
+═══════════════════════════════════════════════════════════════════
+
+💡 LƯU Ý QUAN TRỌNG:
+
+✓ MySQL phải chạy trước khi khởi động Flask
+✓ Website vẫn dùng HTML/CSS/JS cũ (không cần sửa)
+✓ Chỉ cần chạy botchat_mysql.py thay vì botchat.py
+✓ Dữ liệu tự động lưu vào MySQL
+✓ Có thể xem/sửa/xóa dữ liệu trong phpMyAdmin
+
+═══════════════════════════════════════════════════════════════════
+
+🎉 ĐÃ HOÀN THÀNH!
+
+Thay đổi tối thiểu:
+- 3 file mới: database.py, botchat_mysql.py, migrate_data.py
+- 3 file sửa: setup_database.sql, requirements.txt, HƯỚNG_DẪN_MYSQL.md
+- HTML/CSS/JS: GIỮ NGUYÊN ✓
+
+═══════════════════════════════════════════════════════════════════

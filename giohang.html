@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<link rel="shortcut icon" href="img/" />
+
+	<title>Thế giới điện thoại</title>
+
+	<!-- Load font awesome icons -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+	 crossorigin="anonymous">
+
+	<!-- our files -->
+	<!-- css -->
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/topnav.css">
+	<link rel="stylesheet" href="css/header.css">
+	<link rel="stylesheet" href="css/taikhoan.css">
+	<link rel="stylesheet" href="css/gioHang.css">
+	<link rel="stylesheet" href="css/footer.css">
+	<!-- js -->
+	<script src="data/products.js"></script>
+	<script src="js/classes.js"></script>
+	<script src="js/dungchung.js"></script>
+	<script src="js/giohang.js"></script>
+
+</head>
+
+<body>
+	<script> addTopNav(); </script>
+
+	<section style="min-height: 85vh">
+		<script> addHeader(); </script>
+
+		<table class="listSanPham" > </table>
+
+		<!-- Checkout Modal -->
+		<div id="checkoutModal" class="modal" role="dialog" aria-labelledby="checkoutTitle" aria-modal="true" style="display:none;">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h2 id="checkoutTitle">Thông tin nhận hàng và thanh toán</h2>
+					<span class="close" onclick="closeCheckoutModal()">&times;</span>
+				</div>
+				<div class="form-grid">
+					<div class="form-row">
+						<label for="recipientName">Họ và tên</label>
+						<input id="recipientName" type="text" placeholder="Họ và tên người nhận" required>
+					</div>
+					<div class="form-row">
+						<label for="recipientPhone">Số điện thoại</label>
+						<input id="recipientPhone" type="tel" placeholder="Số điện thoại người nhận" required>
+					</div>
+					<div class="form-row fullwidth">
+						<label for="recipientAddress">Địa chỉ nhận hàng</label>
+						<input id="recipientAddress" type="text" placeholder="Địa chỉ nhận hàng" required>
+					</div>
+				</div>
+				<div class="form-row payment-method-row">
+					<label>Phương thức thanh toán</label>
+					<div class="payment-options">
+						<input type="radio" id="pay_cash" name="paymentMethod" value="cash" checked onchange="togglePaymentMethod()"> <label for="pay_cash">Tiền mặt</label>
+						<input type="radio" id="pay_bank" name="paymentMethod" value="bank" onchange="togglePaymentMethod()"> <label for="pay_bank">Banking</label>
+					</div>
+				</div>
+				<div id="qrWrap" style="display:none; text-align:center; margin: 12px 0;">
+					<p>Quét mã QR để thanh toán</p>
+					<img src="img/qr.png" alt="QR banking" class="qr-img">
+				</div>
+				<!-- Bank details (STK, Nội dung, Số tiền) -->
+				<div id="bankInfo" style="display:none; text-align:left; margin: 12px 0; padding:0 20px;">
+					<div style="margin-bottom:6px;"><strong>STK:</strong> <span id="bankAccount">012345678901 - Vietcombank - CÔNG TY TNHH ABC STORE</span></div>
+					<div style="margin-bottom:6px; display:flex; gap:8px; align-items:center;">
+						<strong>Nội dung:</strong>
+						<input id="bankNote" type="text" readonly style="flex:1;" />
+						<button class="btn" style="padding:6px 8px;" onclick="copyBankInfo()">Sao chép</button>
+					</div>
+					<div style="margin-bottom:6px;"><strong>Số tiền:</strong> <span id="bankAmount">0 ₫</span></div>
+				</div>
+				<div class="modal-actions">
+					<button id="confirmCheckout" class="btn btn-confirm" onclick="confirmCheckout()">Xác nhận</button>
+					<button class="btn btn-cancel" onclick="closeCheckoutModal()">Hủy</button>
+				</div>
+			</div>
+		</div>
+		
+	</section> <!-- End Section -->
+
+	<script>
+		addContainTaiKhoan();
+	</script>
+
+	<div class="footer"><script>addFooter();</script></div>
+
+	<i class="fa fa-arrow-up" id="goto-top-page" onclick="gotoTop()"></i>
+</body>
+
+</html>

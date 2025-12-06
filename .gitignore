@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Editor directories and files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Env files / secrets
+.env
+.env.*
+secrets.json
+
+# Byte-compiled / optimized / DLL files
+*.pyd
+*.so
+
+# Logs and databases
+*.log
+*.sqlite3
+
+# Other
+dist/
+build/
+
+# Ignore local data directory if needed (optional)
+# data/

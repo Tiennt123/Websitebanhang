@@ -1,0 +1,244 @@
+📝 HƯỚNG DẪN: CẬP NHẬT JAVASCRIPT ĐỂ SỬ DỤNG API MYSQL
+
+═══════════════════════════════════════════════════════════════════
+
+ℹ️ CHÚ Ý: 
+
+Hiện tại dự án của bạn vẫn dùng LocalStorage (lưu vào trình duyệt).
+Nếu muốn chuyển hoàn toàn sang MySQL, bạn cần sửa file JavaScript.
+
+NHƯNG: Không bắt buộc! Bạn có thể vẫn dùng LocalStorage và 
+      Flask server sẽ lưu đơn hàng vào MySQL khi checkout.
+
+═══════════════════════════════════════════════════════════════════
+
+🔄 HÀM QUAN TRỌNG CẦN SỬA:
+
+File: js/trangchu.js
+- Hàm loadProducts() → Lấy từ API /api/products
+- Hàm filterProducts() → Lấy từ API /api/products
+
+File: js/giohang.js  
+- Hàm checkout() → Gửi API POST /api/orders
+
+File: js/nguoidung.js
+- Hàm login() → API POST /api/users/login
+- Hàm register() → API POST /api/users/register
+
+File: js/chitietsanpham.js
+- Hàm loadReviews() → API GET /api/reviews/product/<id>
+- Hàm submitReview() → API POST /api/reviews
+
+═══════════════════════════════════════════════════════════════════
+
+📌 MẪUUUU CODE THAY ĐỔI:
+
+✅ CỰ CẮT: Load sản phẩm từ API
+
+TRƯỚC (LocalStorage):
+```javascript
+// Từ data/products.js
+var allProducts = list_products; 
+```
+
+SAU (MySQL API):
+```javascript
+async function loadProducts() {
+    try {
+        const response = await fetch('http://localhost:5000/api/products');
+        const products = await response.json();
+        localStorage.setItem('allProducts', JSON.stringify(products));
+        displayProducts(products);
+    } catch (error) {
+        console.error('Lỗi tải sản phẩm:', error);
+    }
+}
+loadProducts();
+```
+
+═══════════════════════════════════════════════════════════════════
+
+✅ CẮT 2: Đăng nhập
+
+TRƯỚC:
+```javascript
+function login() {
+    var username = document.getElementById('username').value;
+    var password = document.getElementById('password').value;
+    
+    // Kiểm tra trong localStorage
+    var users = JSON.parse(localStorage.getItem('users') || '[]');
+    var user = users.find(u => u.username === username && u.password === password);
+    
+    if(user) localStorage.setItem('currentUser', JSON.stringify(user));
+}
+```
+
+SAU:
+```javascript
+async function login() {
+    var username = document.getElementById('username').value;
+    var password = document.getElementById('password').value;
+    
+    try {
+        const response = await fetch('http://localhost:5000/api/users/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        
+        const result = await response.json();
+        if(response.ok) {
+            localStorage.setItem('currentUser', JSON.stringify(result.user));
+            alert('Đăng nhập thành công!');
+            window.location.href = 'index.html';
+        } else {
+            alert(result.error);
+        }
+    } catch(error) {
+        console.error('Lỗi đăng nhập:', error);
+    }
+}
+```
+
+═══════════════════════════════════════════════════════════════════
+
+✅ CẮT 3: Tạo đơn hàng
+
+TRƯỚC:
+```javascript
+function checkout() {
+    var order = {
+        sp: cartItems,
+        ngaymua: new Date().toISOString(),
+        tinhTrang: 'Đang chờ xử lý',
+        // ...
+    };
+    
+    var orders = JSON.parse(localStorage.getItem('orders') || '[]');
+    orders.push(order);
+    localStorage.setItem('orders', JSON.stringify(orders));
+}
+```
+
+SAU:
+```javascript
+async function checkout() {
+    var currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    var cartItems = JSON.parse(localStorage.getItem('giohang') || '[]');
+    
+    var order = {
+        user_id: currentUser?.id,
+        items: cartItems.map(item => ({
+            product_id: item.ma,
+            quantity: item.soluong,
+            price: item.price
+        })),
+        receiver_name: document.getElementById('fullname').value,
+        receiver_phone: document.getElementById('phone').value,
+        receiver_address: document.getElementById('address').value,
+        receiver_email: document.getElementById('email').value,
+        payment_method: document.getElementById('payment').value,
+        total_price: totalPrice
+    };
+    
+    try {
+        const response = await fetch('http://localhost:5000/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(order)
+        });
+        
+        const result = await response.json();
+        if(response.ok) {
+            alert('Đặt hàng thành công! Mã đơn: ' + result.order_id);
+            localStorage.removeItem('giohang');
+            window.location.href = 'index.html';
+        } else {
+            alert(result.error);
+        }
+    } catch(error) {
+        console.error('Lỗi đặt hàng:', error);
+    }
+}
+```
+
+═══════════════════════════════════════════════════════════════════
+
+🔧 CÔNG CỤ HỖ TRỢ:
+
+1. Postman (test API):
+   - Tải: https://www.postman.com/downloads/
+   - Test request trước khi sửa code
+
+2. Chrome DevTools (F12):
+   - Network tab → xem request/response
+   - Console → xem error
+
+3. VS Code:
+   - Ctrl+H → Find & Replace
+   - Thay đổi hàng loạt
+
+═══════════════════════════════════════════════════════════════════
+
+⚠️ LƯU Ý QUAN TRỌNG:
+
+1. Luôn kiểm tra API hoạt động:
+   curl http://localhost:5000/api/health
+
+2. Dùng try-catch để handle lỗi
+
+3. Kiểm tra response status (200, 401, 500, v.v.)
+
+4. Log dữ liệu trong console.log()
+
+5. Có lỗi CORS? Thêm vào botchat_mysql.py:
+   from flask_cors import CORS
+   CORS(app)  # Đã có rồi ✓
+
+═══════════════════════════════════════════════════════════════════
+
+📞 LIÊN HỆ API:
+
+Server Flask chạy tại: http://127.0.0.1:5000
+
+Test endpoint:
+curl http://127.0.0.1:5000/api/health
+
+Kết quả mong muốn:
+{
+  "status": "OK",
+  "database": "Connected"
+}
+
+═══════════════════════════════════════════════════════════════════
+
+✅ CHECKLIST CẬP NHẬT:
+
+□ Sửa trangchu.js - loadProducts()
+□ Sửa giohang.js - checkout()  
+□ Sửa nguoidung.js - login() + register()
+□ Sửa chitietsanpham.js - reviews
+□ Test từng hàm
+□ Kiểm tra Console (F12) có lỗi không
+□ Chạy server Flask
+□ Test lại website
+
+═══════════════════════════════════════════════════════════════════
+
+💡 MẸO:
+
+Nếu không muốn sửa JavaScript ngay:
+- Giữ nguyên LocalStorage cũ
+- Khi checkout, Flask sẽ lưu vào MySQL
+- Dữ liệu tích hợp từ 2 nơi
+
+Tương lai có thể sửa dần từng file.
+
+═══════════════════════════════════════════════════════════════════
+
+📚 HƯỚNG DẪN ĐẦY ĐỦ:
+
+Xem file: HƯỚNG_DẪN_MYSQL.md (toàn bộ hướng dẫn)
+
+═══════════════════════════════════════════════════════════════════

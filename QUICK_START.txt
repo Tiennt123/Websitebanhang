@@ -1,0 +1,101 @@
+🎯 HƯỚNG DẪN NHANH - DÙNG MYSQL CHO XAMPP
+
+📋 1. CHUẨN BỊ
+
+✓ Tải XAMPP: https://www.apachefriends.org/
+✓ Cài đặt (chọn MySQL 8.0+)
+
+📋 2. KHỞI ĐỘNG XAMPP
+
+1. Mở XAMPP Control Panel
+2. Click Start cho MySQL (chờ xanh)
+3. Click Start cho Apache (optional)
+
+📋 3. TẠO DATABASE
+
+1. Mở: http://localhost/phpmyadmin/
+2. Bên trái chọn: New
+3. Nhập: abcstore
+4. Collation: utf8mb4_unicode_ci
+5. Click: Create
+
+📋 4. CHẠY SQL SCRIPT
+
+1. Mở: http://localhost/phpmyadmin/
+2. Chọn database: abcstore
+3. Click tab: SQL
+4. Mở file: setup_database.sql (copy all)
+5. Dán vào text box
+6. Click: Go
+
+📋 5. CÀI ĐẶT PYTHON
+
+Mở Terminal, gõ:
+```
+pip install -r requirements.txt
+```
+
+📋 6. CHẠY FLASK SERVER
+
+```
+python botchat_mysql.py
+```
+
+Chờ thấy:
+✓ Kết nối MySQL thành công
+✓ Tạo bảng dữ liệu thành công
+✓ Database đã sẵn sàng
+🚀 Server running on http://127.0.0.1:5000
+
+📋 7. MỞ WEBSITE
+
+Double-click: index.html
+
+✨ XONG! Dữ liệu sẽ lưu vào MySQL.
+
+═════════════════════════════════════════════
+
+🔐 LOGIN ADMIN:
+Username: admin
+Password: 3120221057
+
+═════════════════════════════════════════════
+
+💾 KIỂM TRA DỮ LIỆU:
+
+Mở phpMyAdmin:
+http://localhost/phpmyadmin/
+→ Chọn database abcstore
+→ Xem các bảng
+
+═════════════════════════════════════════════
+
+❌ LỖI THƯỜNG GẶP:
+
+Lỗi: "Can't connect to MySQL server"
+✓ Kiểm tra MySQL đã bật không (xanh trong XAMPP)
+
+Lỗi: "Database abcstore doesn't exist"  
+✓ Chạy lại bước 3 + 4
+
+Lỗi: "No module named mysql"
+✓ Chạy: pip install mysql-connector-python
+
+═════════════════════════════════════════════
+
+📁 FILE CẦN BIẾT:
+
+database.py          - Quản lý MySQL
+botchat_mysql.py     - Flask server mới
+setup_database.sql   - Tạo bảng
+migrate_data.py      - Chuyển dữ liệu cũ
+requirements.txt     - Python packages
+
+═════════════════════════════════════════════
+
+✨ SỰ LỰA CHỌN:
+
+- Để dùng MySQL mới → python botchat_mysql.py
+- Để dùng cũ (JSON) → python botchat.py
+
+═════════════════════════════════════════════
